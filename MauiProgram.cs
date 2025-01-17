@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using BajraToDo.Data;
+using BajraToDo.Repositories.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace BajraToDo
 {
@@ -18,6 +20,9 @@ namespace BajraToDo
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<DbConfig>();
+            builder.Services.AddSingleton<IListRepository, ListRepository>();
+            builder.Services.AddSingleton<ITaskRepository, TaskRepository>();
 
             return builder.Build();
         }
