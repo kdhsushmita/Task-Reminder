@@ -1,5 +1,7 @@
 ﻿using BajraToDo.Data;
 using BajraToDo.Repositories.Interfaces;
+using BajraToDo.ViewModels;
+using BajraToDo.Views;
 using Microsoft.Extensions.Logging;
 
 namespace BajraToDo
@@ -23,6 +25,8 @@ namespace BajraToDo
             builder.Services.AddSingleton<DbConfig>();
             builder.Services.AddSingleton<IListRepository, ListRepository>();
             builder.Services.AddSingleton<ITaskRepository, TaskRepository>();
+            builder.Services.AddSingleton<ListPageViewModel>();
+            builder.Services.AddSingleton<ListPage>();
 
             return builder.Build();
         }
