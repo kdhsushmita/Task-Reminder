@@ -2,9 +2,9 @@ using BajraToDo.ViewModels;
 
 namespace BajraToDo.Views;
 
-public partial class ListPage : ContentPage
+public partial class CreateListPage : ContentPage
 {
-	public ListPage(ListPageViewModel listPageViewModel)
+	public CreateListPage(ListPageViewModel listPageViewModel)
 	{
 		InitializeComponent();
 
