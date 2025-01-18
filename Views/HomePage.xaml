@@ -4,11 +4,11 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <VerticalStackLayout Style="{StaticResource PageLayout}">
-
+    <Grid>
         <!--  Content Section  -->
         <ScrollView>
             <VerticalStackLayout Style="{StaticResource PageLayout}">
+
                 <!--  Header Section  -->
                 <VerticalStackLayout Style="{StaticResource HeaderSectionLayout}">
                     <Label Style="{StaticResource HeaderLabel}" Text="27 December 2021" />
@@ -83,8 +83,27 @@
                         </HorizontalStackLayout>
                     </Frame>
                 </Grid>
-
             </VerticalStackLayout>
         </ScrollView>
-    </VerticalStackLayout>
+
+        <!--  TabBar or Bottom Section  -->
+        <Grid Style="{StaticResource TabBarLayout}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Add Task Button  -->
+            <VerticalStackLayout Grid.Column="0" Style="{StaticResource TabBarButton}">
+                <Image Source="add_new_task_icon.svg" Style="{StaticResource TabBarImage}" />
+                <Label Style="{StaticResource TabBarLabel}" Text="Add Task" />
+            </VerticalStackLayout>
+
+            <!--  Add List Button  -->
+            <VerticalStackLayout Grid.Column="1" Style="{StaticResource TabBarButton}">
+                <Image Source="add_new_list_icon.svg" Style="{StaticResource TabBarImage}" />
+                <Label Style="{StaticResource TabBarLabel}" Text="Add List" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>

@@ -66,4 +66,31 @@
         <Setter Property="Aspect" Value="AspectFit" />
     </Style>
 
+    <!--  TabBar or Bottom Section  -->
+    <Style x:Key="TabBarLayout" TargetType="Grid">
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+        <Setter Property="VerticalOptions" Value="EndAndExpand" />
+    </Style>
+
+    <!--  TabBar VerticalStackLayout  -->
+    <Style x:Key="TabBarButton" TargetType="VerticalStackLayout">
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="Spacing" Value="5" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!--  TabBar Image Style  -->
+    <Style x:Key="TabBarImage" TargetType="Image">
+        <Setter Property="HeightRequest" Value="30" />
+        <Setter Property="WidthRequest" Value="30" />
+    </Style>
+
+    <!--  TabBar Label Style  -->
+    <Style x:Key="TabBarLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="TextColor" Value="#B22222" />
+    </Style>
 </ResourceDictionary>
