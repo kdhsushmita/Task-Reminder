@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BajraToDo.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <VerticalStackLayout Style="{StaticResource PageLayout}">
+
+        <!--  Content Section  -->
+        <ScrollView>
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <!--  Header Section  -->
+                <VerticalStackLayout Style="{StaticResource HeaderSectionLayout}">
+                    <Label Style="{StaticResource HeaderLabel}" Text="27 December 2021" />
+                    <Label Style="{StaticResource SubHeaderLabel}" Text="Keep up the pace to accomplish your task in time!" />
+                </VerticalStackLayout>
+
+                <!--  Stats Section  -->
+                <Grid Style="{StaticResource StatsLayout}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  Today  -->
+                    <Frame
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource CardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="today_icon.svg" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout HorizontalOptions="Start">
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="Today" />
+                                <Label Style="{StaticResource StatNumberLabel}" Text="5" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  Upcoming  -->
+                    <Frame
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource CardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="upcoming_icon.svg" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="Upcoming" />
+                                <Label Style="{StaticResource StatNumberLabel}" Text="15" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  Overdue  -->
+
+                    <Frame
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource CardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="overdue_icon.svg" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="Overdue" />
+                                <Label Style="{StaticResource StatNumberLabel}" Text="15" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  Add New Task  -->
+                    <Frame
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource CardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="add_new_task_icon.svg" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="Add New" />
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="Task" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>

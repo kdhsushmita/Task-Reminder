@@ -57,11 +57,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <AndroidResource Remove="Controls\**" />
 	  <AndroidResource Remove="Repository\**" />
+	  <Compile Remove="Controls\**" />
 	  <Compile Remove="Repository\**" />
+	  <EmbeddedResource Remove="Controls\**" />
 	  <EmbeddedResource Remove="Repository\**" />
+	  <MauiCss Remove="Controls\**" />
 	  <MauiCss Remove="Repository\**" />
+	  <MauiXaml Remove="Controls\**" />
 	  <MauiXaml Remove="Repository\**" />
+	  <None Remove="Controls\**" />
 	  <None Remove="Repository\**" />
 	</ItemGroup>
 
@@ -74,9 +80,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Controls\" />
 	  <Folder Include="ViewModels\" />
-	  <Folder Include="Views\" />
 	</ItemGroup>
 
 	<ItemGroup>

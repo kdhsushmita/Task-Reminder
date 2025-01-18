@@ -1,4 +1,5 @@
 ﻿using BajraToDo.Data;
+using BajraToDo.Views;
 
 namespace BajraToDo
 {
@@ -9,7 +10,7 @@ namespace BajraToDo
         {
             InitializeComponent();
 
-            MainPage = new AppShell();
+            MainPage = new NavigationPage(new HomePage());
 
             _DbConfig = dbConfig;
         }

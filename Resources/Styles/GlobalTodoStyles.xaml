@@ -4,14 +4,66 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <Style TargetType="Title">
-        <Setter Property="FontFamily" Value="OpenSansSemiBold" />
-        <Setter Property="FontSize" Value="18" />
+    <!--  Page Layout  -->
+    <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="5" />
+        <Setter Property="Padding" Value="5" />
+        <Setter Property="BackgroundColor" Value="White" />
     </Style>
 
-    <Style TargetType="LabelBold">
-        <Setter Property="FontFamily" Value="RobotoRegular" />
-        <Setter Property="FontSize" Value="13" />
+    <!--  Header Section  -->
+    <Style x:Key="HeaderSectionLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="5" />
+        <Setter Property="Margin" Value="10,20" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+    <Style x:Key="HeaderLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="HorizontalTextAlignment" Value="Start" />
+    </Style>
+    <Style x:Key="SubHeaderLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="Gray" />
+        <Setter Property="HorizontalTextAlignment" Value="Start" />
+    </Style>
+
+    <!--  Stats Layout  -->
+    <Style x:Key="StatsLayout" TargetType="Grid">
+        <Setter Property="Margin" Value="10" />
+        <Setter Property="RowSpacing" Value="10" />
+        <Setter Property="ColumnSpacing" Value="10" />
+    </Style>
+    <Style x:Key="CardFrame" TargetType="Frame">
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HasShadow" Value="True" />
+        <Setter Property="BackgroundColor" Value="#f9f9f9" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+    </Style>
+    <Style x:Key="StatsLayoutHorizontalStack" TargetType="HorizontalStackLayout">
+        <Setter Property="Spacing" Value="10" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!--  Stat Labels  -->
+    <Style x:Key="StatHeaderLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="Black" />
+    </Style>
+    <Style x:Key="StatNumberLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="#0078D7" />
+    </Style>
+
+    <!--  Stat Image  -->
+    <Style x:Key="StatImage" TargetType="Image">
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="Aspect" Value="AspectFit" />
     </Style>
 
 </ResourceDictionary>
