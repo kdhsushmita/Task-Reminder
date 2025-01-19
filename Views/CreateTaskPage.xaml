@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BajraToDo.Views.CreateTaskPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodel="clr-namespace:BajraToDo.ViewModels"
+    Title="Create New Task">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource verticalStackLayoutStyle}">
+            <Label
+                Style="{StaticResource labelTtileStyle}"
+                Text="Task Name"
+                VerticalOptions="Center" />
+            <Entry
+                HeightRequest="48"
+                Placeholder="Enter Task Name"
+                Text="{Binding Name}"
+                WidthRequest="343" />
+            <Label
+                Style="{StaticResource labelTtileStyle}"
+                Text="Priority"
+                VerticalOptions="Center" />
+            <Picker
+                Title="Select Priority"
+                HorizontalOptions="Center"
+                SelectedItem="{Binding Priority}"
+                Style="{StaticResource pickerStyle}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>High</x:String>
+                        <x:String>Medium</x:String>
+                        <x:String>Low</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Label
+                Style="{StaticResource labelTtileStyle}"
+                Text="Date"
+                VerticalOptions="Center" />
+            <DatePicker
+                x:Name="datepicker"
+                Date="{Binding Date}"
+                Style="{StaticResource dateTimePickerStyle}" />
+            <Label
+                Style="{StaticResource labelTtileStyle}"
+                Text="Time"
+                VerticalOptions="Center" />
+            <TimePicker
+                x:Name="timpicker"
+                Style="{StaticResource dateTimePickerStyle}"
+                Time="{Binding Time}" />
+            <Label
+                Style="{StaticResource labelTtileStyle}"
+                Text="List"
+                VerticalOptions="Center" />
+            <Picker
+                Title="Select List"
+                HorizontalOptions="Center"
+                ItemDisplayBinding="{Binding ListName}"
+                ItemsSource="{Binding Lists}"
+                SelectedItem="{Binding SelectedList}"
+                Style="{StaticResource pickerStyle}" />
+            <Button
+                Command="{Binding SaveTaskItemCommand}"
+                Style="{StaticResource buttonStyle}"
+                Text="Add Task" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
