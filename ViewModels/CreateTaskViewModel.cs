@@ -104,7 +104,7 @@ namespace BajraToDo.ViewModels
             Priority = string.Empty;
             SelectedList = null;
 
-            LoadLists();            
+            LoadLists();
 
             await Shell.Current.DisplayAlert("Success", "List added successfully!", "OK");
         }
