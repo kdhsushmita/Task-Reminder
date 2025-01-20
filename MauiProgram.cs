@@ -17,6 +17,8 @@ namespace BajraToDo
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("Roboto-regular.ttf", "RobotoRegular");
+                    fonts.AddFont("Roboto-Semibold.ttf", "RobotoSemibold");
                 });
 
 #if DEBUG
@@ -28,6 +30,9 @@ namespace BajraToDo
             builder.Services.AddSingleton<ListPageViewModel>();
             builder.Services.AddSingleton<CreateListPage>();
 
+            builder.Services.AddTransient<HomePageViewModel>();
+
+            builder.Services.AddTransient<HomePage>();
             return builder.Build();
         }
     }

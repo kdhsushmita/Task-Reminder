@@ -34,5 +34,16 @@ namespace BajraToDo.Data
         {
             return await _Connection.DeleteAsync(listItem);
         }
+
+        public async Task<int> GetTaskCountByListIdAsync(int listItemId)
+        {
+            var query = @"
+                SELECT COUNT(*) 
+                FROM TaskItem 
+                WHERE ListItemId = ?";
+
+            var taskCount = await _Connection.ExecuteScalarAsync<int>(query, listItemId);
+            return taskCount;
+        }
     }
 }

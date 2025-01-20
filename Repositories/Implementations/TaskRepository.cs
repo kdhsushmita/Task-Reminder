@@ -65,26 +65,29 @@ namespace BajraToDo.Data
             return tasks.ToArray();
         }
 
-        public async Task<TaskItem[]> GetTasksByDateAsync(DateTime targetDate)
+        public async Task<TaskItem[]> GetTasksByDateAsync(DateTime startDate, DateTime endDate)
         {
             var query = @"
-                        SELECT Task.* 
-                        FROM TaskItem as Task
-                        WHERE Task.TaskDate = ?
-                        ";
-            var tasks = await _Connection.QueryAsync<TaskItem>(query, targetDate);
+                SELECT Task.* 
+                FROM TaskItem as Task
+                WHERE Task.TaskDate BETWEEN ? AND ?
+                ";
+            var tasks = await _Connection.QueryAsync<TaskItem>(query, startDate, endDate);
             return tasks.ToArray();
         }
 
         public async Task<TaskItem[]> GetTasksDueTodayAsync()
         {
             var today = DateTime.Now.Date;
+            var startOfDayTicks = today.Ticks; 
+            var endOfDayTicks = today.AddDays(1).Ticks - 1;
+
             var query = @"
-                        SELECT Task.* 
-                        FROM TaskItem as Task
-                        WHERE Task.TaskDate = ?
-                        ";
-            var tasks = await _Connection.QueryAsync<TaskItem>(query, today);
+                SELECT Task.* 
+                FROM TaskItem as Task
+                WHERE Task.TaskDate BETWEEN ? AND ?
+            ";
+            var tasks = await _Connection.QueryAsync<TaskItem>(query, startOfDayTicks, endOfDayTicks);
             return tasks.ToArray();
         }
 
@@ -98,5 +101,8 @@ namespace BajraToDo.Data
             }
             return 0;
         }
+
+       
+
     }
 }
