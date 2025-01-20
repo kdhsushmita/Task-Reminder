@@ -16,7 +16,7 @@ namespace BajraToDo.Data
         private string GetDatabasePath()
         {
 #if WINDOWS
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "BajraTodo.db3");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "SushmitaTodo.db3");
 #elif ANDROID
             var downloadPath = Path.Combine(Android.OS.Environment.GetExternalStoragePublicDirectory(Android.OS.Environment.DirectoryDownloads).AbsolutePath, "BajraTodo.db3");
             return downloadPath;
