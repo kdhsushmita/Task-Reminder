@@ -1,14 +1,12 @@
-using BajraToDo.Repositories.Interfaces;
 using BajraToDo.ViewModels;
 
-namespace BajraToDo.Views
+namespace BajraToDo.Views;
+
+public partial class HomePage : ContentPage
 {
-    public partial class HomePage : ContentPage
-    {
-        public HomePage(ITaskRepository taskRepository, IListRepository listRepository)
-        {
-            InitializeComponent();
-            BindingContext = new HomePageViewModel(taskRepository, listRepository);
-        }
-    }
+	public HomePage(HomePageViewModel homePageViewModel)
+	{
+		InitializeComponent();
+		BindingContext = homePageViewModel;
+	}
 }

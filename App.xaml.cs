@@ -6,11 +6,11 @@ namespace BajraToDo
     public partial class App : Application
     {
         private readonly DbConfig _DbConfig;
-        public App(DbConfig dbConfig, HomePage homePage)
+        public App(DbConfig dbConfig)
         {
             InitializeComponent();
 
-            MainPage = new NavigationPage(homePage);
+            MainPage = new AppShell();
 
             _DbConfig = dbConfig;
         }

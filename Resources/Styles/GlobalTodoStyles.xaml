@@ -22,14 +22,11 @@
         <Setter Property="Margin" Value="35, 20, 0, 0" />
     </Style>
 
-    <Style x:Key="verticalStackLayoutStyle" TargetType="VerticalStackLayout">
-        <Setter Property="Spacing" Value="20" />
-    </Style>
-
     <Style x:Key="pickerStyle" TargetType="Picker">
         <Setter Property="WidthRequest" Value="343" />
         <Setter Property="HeightRequest" Value="48" />
     </Style>
+
     <Style x:Key="dateTimePickerStyle" TargetType="DatePicker">
         <Setter Property="WidthRequest" Value="343" />
         <Setter Property="HeightRequest" Value="48" />
@@ -39,10 +36,9 @@
         <Setter Property="Spacing" Value="20" />
     </Style>
 
-    <!--  Page Layout  -->
     <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
         <Setter Property="Spacing" Value="5" />
-        <Setter Property="Padding" Value="5,12" />
+        <Setter Property="Padding" Value="8" />
         <Setter Property="BackgroundColor" Value="White" />
     </Style>
 
@@ -102,12 +98,6 @@
         <Setter Property="Aspect" Value="AspectFit" />
     </Style>
 
-    <!--  TabBar or Bottom Section  -->
-    <Style x:Key="TabBarLayout" TargetType="Grid">
-        <Setter Property="Padding" Value="10" />
-        <Setter Property="BackgroundColor" Value="#FFFFFF" />
-        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
-        <Setter Property="VerticalOptions" Value="EndAndExpand" />
     <Style x:Key="StatAddNewHeaderLabel" TargetType="Label">
         <Setter Property="TextColor" Value="#BE263B" />
     </Style>
@@ -160,5 +150,37 @@
         <Setter Property="BorderColor" Value="#E3E3E3" />
         <Setter Property="CornerRadius" Value="5" />
     </Style>
+
+    <Style x:Key="TaskNameLabelStyle" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="Black" />
+    </Style>
+
+    <Style x:Key="TaskDetailLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="Gray" />
+    </Style>
+
+    <Style x:Key="PriorityLabelStyle" TargetType="Label">
+        <Setter Property="Padding" Value="20,14" />
+        <Setter Property="BackgroundColor" Value="#FFFDFC" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="TaskCheckBoxStyle" TargetType="CheckBox">
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Color" Value="#BE263B" />
+    </Style>
+
+    <Thickness x:Key="TodaySectionOuterMargin">20,40</Thickness>
+    <Thickness x:Key="TodaySectionInnerMargin">0</Thickness>
+
+    <!--  Border Styles  -->
+    <SolidColorBrush x:Key="StatBorderStrokeColor" Color="#BE263B" />
+    <DoubleCollection x:Key="StatBorderStrokeDashArray">2,2</DoubleCollection>
+    <Thickness x:Key="StatBorderStrokeThickness">2</Thickness>
 
 </ResourceDictionary>
