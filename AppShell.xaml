@@ -8,16 +8,6 @@
     Title="BajraToDo"
     Shell.FlyoutBehavior="Disabled">
 
-    <TabBar>
-        <Tab Title="Home">
-            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
-        </Tab>
-        <Tab Title="ListPage">
-            <ShellContent ContentTemplate="{DataTemplate views:CreateListPage}" Route="CreateListPage" />
-        </Tab>
-        <Tab Title="TaskPage">
-            <ShellContent ContentTemplate="{DataTemplate views:CreateTaskPage}" Route="CreateTaskPage" />
-        </Tab>
-    </TabBar>
+    <ShellContent ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
 
 </Shell>
