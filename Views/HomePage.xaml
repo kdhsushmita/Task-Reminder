@@ -80,6 +80,9 @@
                         <Border.StrokeShape>
                             <Rectangle HeightRequest="10" WidthRequest="10" />
                         </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToCreateTaskPageCommand}" />
+                        </Border.GestureRecognizers>
                         <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
                             <Image Source="add_new_task_icon.svg" Style="{StaticResource StatImage}" />
                             <VerticalStackLayout>
@@ -166,7 +169,12 @@
                             FontSize="18"
                             HorizontalOptions="End"
                             Text="Add New List"
-                            TextColor="#BE263B" />
+                            TextColor="#BE263B">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding NavigateToCreateListPageCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+
                     </Grid>
 
                     <CollectionView
@@ -240,6 +248,9 @@
                 Grid.Column="0"
                 Padding="0,5"
                 Style="{StaticResource TabBarButton}">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToCreateTaskPageCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
                 <Image Source="add_new_task_icon.svg" Style="{StaticResource tabBarImage}" />
                 <Label Style="{StaticResource TabBarLabel}" Text="Add Task" />
             </VerticalStackLayout>
@@ -249,6 +260,9 @@
                 Grid.Column="1"
                 Padding="0,5"
                 Style="{StaticResource TabBarButton}">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToCreateListPageCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
                 <Image Source="add_new_list_icon.svg" Style="{StaticResource tabBarImage}" />
                 <Label Style="{StaticResource TabBarLabel}" Text="Add List" />
             </VerticalStackLayout>
