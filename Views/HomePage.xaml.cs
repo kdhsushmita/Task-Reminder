@@ -5,10 +5,10 @@ namespace BajraToDo.Views
 {
     public partial class HomePage : ContentPage
     {
-        public HomePage(ITaskRepository taskRepository, IListRepository listRepository)
+        public HomePage(HomePageViewModel homePageViewModel)
         {
             InitializeComponent();
-            BindingContext = new HomePageViewModel(taskRepository, listRepository);
+            BindingContext = homePageViewModel;
         }
     }
 }

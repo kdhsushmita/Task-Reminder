@@ -47,7 +47,7 @@
 		</MauiSplashScreen>
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#be263b" BaseSize="128,128" />
+		<!--<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#be263b" BaseSize="128,128" />-->
 		
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
@@ -58,15 +58,6 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <AndroidResource Remove="Repository\**" />
-	  <Compile Remove="Repository\**" />
-	  <EmbeddedResource Remove="Repository\**" />
-	  <MauiCss Remove="Repository\**" />
-	  <MauiXaml Remove="Repository\**" />
-	  <None Remove="Repository\**" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -83,11 +74,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Controls\" />
 	  <Folder Include="ViewModels\" />
-	</ItemGroup>
-
-	<ItemGroup>
 	  <Folder Include="Models\" />
 	  <Folder Include="ViewModels\" />
 	</ItemGroup>
