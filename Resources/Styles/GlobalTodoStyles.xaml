@@ -89,6 +89,12 @@
         <Setter Property="Aspect" Value="AspectFit" />
     </Style>
 
+    <!--  TabBar or Bottom Section  -->
+    <Style x:Key="TabBarLayout" TargetType="Grid">
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+        <Setter Property="VerticalOptions" Value="EndAndExpand" />
     <Style x:Key="StatAddNewHeaderLabel" TargetType="Label">
         <Setter Property="TextColor" Value="#BE263B" />
     </Style>

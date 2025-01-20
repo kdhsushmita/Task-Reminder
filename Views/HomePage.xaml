@@ -6,6 +6,10 @@
     Title="TODO APP"
     BackgroundColor="White">
 
+    <Grid>
+        <!--  Content Section  -->
+        <ScrollView>
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
     <ContentPage.Resources>
         <ResourceDictionary>
             <!--  Page Layout  -->
@@ -370,6 +374,7 @@
                     </CollectionView>
                 </VerticalStackLayout>
 
+
             </VerticalStackLayout>
         </ScrollView>
 
@@ -379,6 +384,9 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
+
+            <!--  Add Task Button  -->
+            <VerticalStackLayout Grid.Column="0" Style="{StaticResource TabBarButton}">
 
             <BoxView
                 Grid.ColumnSpan="2"
@@ -392,11 +400,17 @@
                 Grid.Column="0"
                 Padding="0,5"
                 Style="{StaticResource TabBarButton}">
+
                 <Image Source="add_new_task_icon.svg" Style="{StaticResource TabBarImage}" />
                 <Label Style="{StaticResource TabBarLabel}" Text="Add Task" />
             </VerticalStackLayout>
 
             <!--  Add List Button  -->
+
+            <VerticalStackLayout Grid.Column="1" Style="{StaticResource TabBarButton}">
+                <Image Source="add_new_list_icon.svg" Style="{StaticResource TabBarImage}" />
+                <Label Style="{StaticResource TabBarLabel}" Text="Add List" />
+
             <VerticalStackLayout
                 Grid.Column="1"
                 Padding="0,5"
@@ -407,6 +421,7 @@
                         <TapGestureRecognizer Tapped="OnAddListTapped" />
                     </Label.GestureRecognizers>-->
                 </Label>
+
             </VerticalStackLayout>
         </Grid>
     </Grid>
