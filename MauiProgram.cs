@@ -27,6 +27,8 @@ namespace BajraToDo
             builder.Services.AddSingleton<DbConfig>();
             builder.Services.AddSingleton<IListRepository, ListRepository>();
             builder.Services.AddSingleton<ITaskRepository, TaskRepository>();
+            builder.Services.AddSingleton<ListPageViewModel>();
+            builder.Services.AddSingleton<CreateListPage>();
 
             builder.Services.AddTransient<HomePageViewModel>();
 

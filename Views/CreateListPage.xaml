@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BajraToDo.Views.CreateListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodel="clr-namespace:BajraToDo.ViewModels"
+    Title="Create New List">
+    <VerticalStackLayout Style="{StaticResource verticalStackLayoutStyle}">
+        <Label
+            Style="{StaticResource labelTtileStyle}"
+            Text="List Name"
+            VerticalOptions="Center" />
+        <Entry
+            HeightRequest="48"
+            Placeholder="Enter List Name"
+            Text="{Binding Name}"
+            WidthRequest="343" />
+        <Button
+            Command="{Binding SaveListItemCommand}"
+            Style="{StaticResource buttonStyle}"
+            Text="Add List" />
+    </VerticalStackLayout>
+</ContentPage>

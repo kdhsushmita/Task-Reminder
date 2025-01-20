@@ -61,17 +61,11 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <AndroidResource Remove="Controls\**" />
 	  <AndroidResource Remove="Repository\**" />
-	  <Compile Remove="Controls\**" />
 	  <Compile Remove="Repository\**" />
-	  <EmbeddedResource Remove="Controls\**" />
 	  <EmbeddedResource Remove="Repository\**" />
-	  <MauiCss Remove="Controls\**" />
 	  <MauiCss Remove="Repository\**" />
-	  <MauiXaml Remove="Controls\**" />
 	  <MauiXaml Remove="Repository\**" />
-	  <None Remove="Controls\**" />
 	  <None Remove="Repository\**" />
 	</ItemGroup>
 
@@ -89,16 +83,22 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Models\" />
+	  <Folder Include="Controls\" />
+	  <Folder Include="ViewModels\" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Resources\Styles\Colors.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Resources\Styles\GlobalTodoStyles.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
+	  <Folder Include="Models\" />
+	  <Folder Include="ViewModels\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Views\CreateListPage.xaml.cs">
+	    <DependentUpon>CreateListPage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
 	  <MauiXaml Update="Views\HomePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
