@@ -41,6 +41,10 @@
 	<ItemGroup>
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+		<MauiSplashScreen Include="Resources\Images\splash.svg">
+		  <Color>#be263b</Color>
+		  <BaseSize>128,128</BaseSize>
+		</MauiSplashScreen>
 
 		<!-- Splash Screen -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#be263b" BaseSize="128,128" />
@@ -63,6 +67,10 @@
 	  <MauiCss Remove="Repository\**" />
 	  <MauiXaml Remove="Repository\**" />
 	  <None Remove="Repository\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiImage Remove="Resources\Images\splash.svg" />
 	</ItemGroup>
 
 	<ItemGroup>

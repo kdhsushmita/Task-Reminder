@@ -21,7 +21,7 @@
 		<Nullable>enable</Nullable>
 
 		<!-- Display name -->
-		<ApplicationTitle>ToDo</ApplicationTitle>
+		<ApplicationTitle>BajraToDo</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.bajratodo</ApplicationId>

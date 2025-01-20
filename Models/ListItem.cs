@@ -7,5 +7,6 @@ namespace BajraToDo.Models
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
         public string ListName { get; set; }
+        public int TaskCountForList { get; set; }
     }
 }

@@ -32,6 +32,9 @@ namespace BajraToDo
             builder.Services.AddSingleton<CreateListPage>();
             builder.Services.AddSingleton<CreateTaskPage>();
 
+            builder.Services.AddTransient<HomePageViewModel>();
+
+            builder.Services.AddTransient<HomePage>();
             return builder.Build();
         }
     }
