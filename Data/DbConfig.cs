@@ -16,7 +16,7 @@ namespace BajraToDo.Data
         private string GetDatabasePath()
         {
 #if WINDOWS
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "BajraTodo.db3");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "SushmitaTodo.db3");
 #elif ANDROID
             var downloadPath = Path.Combine(Android.OS.Environment.GetExternalStoragePublicDirectory(Android.OS.Environment.DirectoryDownloads).AbsolutePath, "BajraTodo.db3");
             return downloadPath;
@@ -34,16 +34,6 @@ namespace BajraToDo.Data
         {
             await _Connection.CreateTableAsync<ListItem>();
             await _Connection.CreateTableAsync<TaskItem>();
-            await SeedDataAsync();
-        }
-
-        public async Task SeedDataAsync()
-        {
-            var lists = SeedData.GetListItems();
-            var tasks = SeedData.GetTaskItems(lists);
-
-            await _Connection.InsertAllAsync(lists);
-            await _Connection.InsertAllAsync(tasks);
         }
     }
 }

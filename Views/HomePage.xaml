@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BajraToDo.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="TODO APP">
+
+    <Grid>
+        <!--  Content Section  -->
+        <ScrollView>
+            <VerticalStackLayout Style="{StaticResource verticalStackLayoutStyle}">
+
+                <!--  Header Section  -->
+                <VerticalStackLayout Style="{StaticResource headerSectionLayout}">
+                    <Label Style="{StaticResource headerLabel}" Text="{Binding CurrentDate}" />
+                    <Label Style="{StaticResource subHeaderLabel}" Text="Keep up the pace to accomplish your task in time!" />
+                </VerticalStackLayout>
+
+                <!--  Stats Section  -->
+                <Grid Style="{StaticResource statsLayout}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  Today  -->
+                    <Frame
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource cardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource statsLayoutHorizontalStack}">
+                            <Image Source="today_icon.svg" Style="{StaticResource statImage}" />
+                            <VerticalStackLayout HorizontalOptions="Start">
+                                <Label Style="{StaticResource statHeaderLabel}" Text="Today" />
+                                <Label Style="{StaticResource statNumberLabel}" Text="{Binding TasksTodayCount}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  Upcoming  -->
+                    <Frame
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource cardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource statsLayoutHorizontalStack}">
+                            <Image Source="upcoming_icon.svg" Style="{StaticResource statImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource statHeaderLabel}" Text="Upcoming" />
+                                <Label Style="{StaticResource statNumberLabel}" Text="{Binding TasksUpcomingCount}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  Overdue  -->
+                    <Frame
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource cardFrame}">
+                        <HorizontalStackLayout Style="{StaticResource statsLayoutHorizontalStack}">
+                            <Image Source="overdue_icon.svg" Style="{StaticResource statImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource statHeaderLabel}" Text="Overdue" />
+                                <Label Style="{StaticResource statNumberLabel}" Text="{Binding TasksOverdueCount}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!--  Add New Task  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Stroke="#FF0000"
+                        StrokeDashArray="5,5"
+                        StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <Rectangle HeightRequest="10" WidthRequest="10" />
+                        </Border.StrokeShape>
+                        <HorizontalStackLayout Style="{StaticResource statsLayoutHorizontalStack}">
+                            <Image Source="add_new_task_icon.svg" Style="{StaticResource statImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource statAddNewHeaderLabel}" Text="Add New" />
+                                <Label Style="{StaticResource statTaskHeaderLabel}" Text="Task" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!--  Today Section  -->
+                <VerticalStackLayout Margin="{StaticResource todaySectionOuterMargin}">
+                    <Label Style="{StaticResource todayLabelStyle}" Text="Today" />
+                    <VerticalStackLayout Margin="{StaticResource todaySectionInnerMargin}">
+                        <CollectionView ItemsSource="{Binding TodayTasks}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Style="{StaticResource todaySectionCardFrame}">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!--  Checkbox  -->
+                                            <CheckBox
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                IsChecked="{Binding IsCompleted}"
+                                                Style="{StaticResource taskCheckBoxStyle}" />
+
+                                            <!--  Task Details  -->
+                                            <VerticalStackLayout
+                                                Grid.Row="0"
+                                                Grid.Column="1"
+                                                Spacing="5">
+                                                <Label Style="{StaticResource taskNameLabelStyle}" Text="{Binding TaskName}" />
+                                                <Label Style="{StaticResource taskDetailLabelStyle}" Text="Personal" />
+                                                <Label Style="{StaticResource taskDetailLabelStyle}" Text="{Binding TaskDate, StringFormat='{}{0:dddd, h:mm tt}'}" />
+                                            </VerticalStackLayout>
+
+                                            <!--  Priority  -->
+                                            <Label
+                                                Grid.Row="0"
+                                                Grid.Column="2"
+                                                Style="{StaticResource priorityLabelStyle}"
+                                                Text="{Binding Priority}" />
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!--  My Lists  -->
+                <VerticalStackLayout Margin="10,0" BindingContext="{Binding}">
+                    <Grid Margin="0,0,0,15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="22"
+                            HorizontalOptions="Start"
+                            Text="My Lists"
+                            TextColor="Black" />
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalOptions="End"
+                            Text="Add New List"
+                            TextColor="#BE263B" />
+                    </Grid>
+
+                    <CollectionView
+                        Margin="5"
+                        ItemsSource="{Binding AllLists}"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="0,0,0,12"
+                                    Padding="18"
+                                    BackgroundColor="#ffffff"
+                                    BorderColor="#E3E3E3">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            Margin="0,0,10,0"
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding ListName}"
+                                            TextColor="Black" />
+
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            FontSize="14"
+                                            Text="{Binding TaskCountForList}"
+                                            TextColor="#BE263B" />
+
+                                        <Image
+                                            Grid.Row="0"
+                                            Grid.Column="2"
+                                            Source="angle_right" />
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!--  TabBar or Bottom Section  -->
+        <Grid Style="{StaticResource tabBarLayout}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Add Task Button  -->
+            <VerticalStackLayout
+                Grid.Column="0"
+                Padding="0,5"
+                Style="{StaticResource tabBarButton}">
+
+                <Image Source="add_new_task_icon.svg" Style="{StaticResource tabBarImage}" />
+                <Label Style="{StaticResource TabBarLabel}" Text="Add Task" />
+            </VerticalStackLayout>
+
+            <!--  Add List Button  -->
+            <VerticalStackLayout Grid.Column="1" Style="{StaticResource tabBarButton}">
+                <Image Source="add_new_list_icon.svg" Style="{StaticResource tabBarImage}" />
+                <Label Style="{StaticResource TabBarLabel}" Text="Add List" />
+            </VerticalStackLayout>
+            <VerticalStackLayout
+                Grid.Column="1"
+                Padding="0,5"
+                Style="{StaticResource tabBarButton}">
+                <Image Source="add_new_list_icon.svg" Style="{StaticResource tabBarImage}" />
+                <Label Style="{StaticResource tabBarLabel}" Text="Add List" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>
