@@ -34,16 +34,6 @@ namespace BajraToDo.Data
         {
             await _Connection.CreateTableAsync<ListItem>();
             await _Connection.CreateTableAsync<TaskItem>();
-            await SeedDataAsync();
-        }
-
-        public async Task SeedDataAsync()
-        {
-            var lists = SeedData.GetListItems();
-            var tasks = SeedData.GetTaskItems(lists);
-
-            await _Connection.InsertAllAsync(lists);
-            await _Connection.InsertAllAsync(tasks);
         }
     }
 }
