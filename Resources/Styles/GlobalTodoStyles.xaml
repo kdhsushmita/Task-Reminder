@@ -36,35 +36,37 @@
         <Setter Property="Spacing" Value="20" />
     </Style>
 
-    <Style x:Key="pageLayoutStyle" TargetType="VerticalStackLayout">
+    <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
         <Setter Property="Spacing" Value="5" />
-        <Setter Property="Padding" Value="5,12" />
+        <Setter Property="Padding" Value="8" />
         <Setter Property="BackgroundColor" Value="White" />
     </Style>
 
-    <Style x:Key="headerSectionLayout" TargetType="VerticalStackLayout">
+    <!--  Header Section  -->
+    <Style x:Key="HeaderSectionLayout" TargetType="VerticalStackLayout">
         <Setter Property="Spacing" Value="5" />
         <Setter Property="Margin" Value="10,20" />
         <Setter Property="HorizontalOptions" Value="Start" />
     </Style>
-    <Style x:Key="headerLabel" TargetType="Label">
+    <Style x:Key="HeaderLabel" TargetType="Label">
         <Setter Property="FontSize" Value="24" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="TextColor" Value="Black" />
         <Setter Property="HorizontalTextAlignment" Value="Start" />
     </Style>
-    <Style x:Key="subHeaderLabel" TargetType="Label">
+    <Style x:Key="SubHeaderLabel" TargetType="Label">
         <Setter Property="FontSize" Value="16" />
         <Setter Property="TextColor" Value="Gray" />
         <Setter Property="HorizontalTextAlignment" Value="Start" />
     </Style>
 
-    <Style x:Key="statsLayout" TargetType="Grid">
+    <!--  Stats Layout  -->
+    <Style x:Key="StatsLayout" TargetType="Grid">
         <Setter Property="Margin" Value="5" />
         <Setter Property="RowSpacing" Value="20" />
         <Setter Property="ColumnSpacing" Value="30" />
     </Style>
-    <Style x:Key="cardFrame" TargetType="Frame">
+    <Style x:Key="CardFrame" TargetType="Frame">
         <Setter Property="Padding" Value="15" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="HasShadow" Value="True" />
@@ -72,74 +74,113 @@
         <Setter Property="BorderColor" Value="#E3E3E3" />
         <Setter Property="HorizontalOptions" Value="FillAndExpand" />
     </Style>
-    <Style x:Key="statsLayoutHorizontalStack" TargetType="HorizontalStackLayout">
+    <Style x:Key="StatsLayoutHorizontalStack" TargetType="HorizontalStackLayout">
         <Setter Property="Spacing" Value="10" />
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
-    <Style x:Key="statHeaderLabel" TargetType="Label">
+    <!--  Stat Labels  -->
+    <Style x:Key="StatHeaderLabel" TargetType="Label">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="TextColor" Value="#828282" />
     </Style>
-    <Style x:Key="statNumberLabel" TargetType="Label">
+    <Style x:Key="StatNumberLabel" TargetType="Label">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="TextColor" Value="Black" />
     </Style>
 
-    <Style x:Key="statImage" TargetType="Image">
+    <!--  Stat Image  -->
+    <Style x:Key="StatImage" TargetType="Image">
         <Setter Property="WidthRequest" Value="40" />
         <Setter Property="HeightRequest" Value="40" />
         <Setter Property="Aspect" Value="AspectFit" />
     </Style>
 
-    <Style x:Key="tabBarLayout" TargetType="Grid">
-        <Setter Property="Padding" Value="10" />
-        <Setter Property="BackgroundColor" Value="#FFFFFF" />
-        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
-        <Setter Property="VerticalOptions" Value="EndAndExpand" />
-    </Style>
-
-    <Style x:Key="statAddNewHeaderLabel" TargetType="Label">
+    <Style x:Key="StatAddNewHeaderLabel" TargetType="Label">
         <Setter Property="TextColor" Value="#BE263B" />
     </Style>
 
-    <Style x:Key="statTaskHeaderLabel" TargetType="Label">
+    <Style x:Key="StatTaskHeaderLabel" TargetType="Label">
         <Setter Property="TextColor" Value="#BE263B" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="FontSize" Value="20" />
     </Style>
 
-    <Style x:Key="tabBarButton" TargetType="VerticalStackLayout">
+    <!--  TabBar VerticalStackLayout  -->
+    <Style x:Key="TabBarButton" TargetType="VerticalStackLayout">
         <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="Spacing" Value="5" />
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
-    <Style x:Key="tabBarImage" TargetType="Image">
+    <!--  TabBar or Bottom Section  -->
+    <Style x:Key="TabBarLayout" TargetType="Grid">
+        <Setter Property="Padding" Value=" 0" />
+        <Setter Property="BackgroundColor" Value="#FFFFFF" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+        <Setter Property="VerticalOptions" Value="EndAndExpand" />
+    </Style>
+
+    <!--  TabBar Image Style  -->
+    <Style x:Key="TabBarImage" TargetType="Image">
         <Setter Property="HeightRequest" Value="30" />
         <Setter Property="WidthRequest" Value="30" />
     </Style>
 
-    <Style x:Key="tabBarLabel" TargetType="Label">
+    <!--  TabBar Label Style  -->
+    <Style x:Key="TabBarLabel" TargetType="Label">
         <Setter Property="FontSize" Value="14" />
         <Setter Property="HorizontalOptions" Value="Center" />
         <Setter Property="TextColor" Value="#B22222" />
     </Style>
 
-    <Style x:Key="todayLabelStyle" TargetType="Label">
+    <!--  today section  -->
+    <Style x:Key="TodayLabelStyle" TargetType="Label">
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="FontSize" Value="22" />
         <Setter Property="TextColor" Value="Black" />
     </Style>
 
-    <Style x:Key="todaySectionCardFrame" TargetType="Frame">
+    <Style x:Key="TodaySectionCardFrame" TargetType="Frame">
         <Setter Property="Margin" Value="0,0,0,12" />
         <Setter Property="Padding" Value="10" />
         <Setter Property="BackgroundColor" Value="#FFFFFF" />
         <Setter Property="BorderColor" Value="#E3E3E3" />
         <Setter Property="CornerRadius" Value="5" />
     </Style>
+
+    <Style x:Key="TaskNameLabelStyle" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="Black" />
+    </Style>
+
+    <Style x:Key="TaskDetailLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="Gray" />
+    </Style>
+
+    <Style x:Key="PriorityLabelStyle" TargetType="Label">
+        <Setter Property="Padding" Value="20,14" />
+        <Setter Property="BackgroundColor" Value="#FFFDFC" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="TaskCheckBoxStyle" TargetType="CheckBox">
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Color" Value="#BE263B" />
+    </Style>
+
+    <Thickness x:Key="TodaySectionOuterMargin">20,40</Thickness>
+    <Thickness x:Key="TodaySectionInnerMargin">0</Thickness>
+
+    <!--  Border Styles  -->
+    <SolidColorBrush x:Key="StatBorderStrokeColor" Color="#BE263B" />
+    <DoubleCollection x:Key="StatBorderStrokeDashArray">2,2</DoubleCollection>
+    <Thickness x:Key="StatBorderStrokeThickness">2</Thickness>
 
 </ResourceDictionary>

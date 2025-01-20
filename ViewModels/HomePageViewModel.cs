@@ -1,8 +1,10 @@
 ﻿using BajraToDo.Models;
 using BajraToDo.Repositories.Interfaces;
+using BajraToDo.Views;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace BajraToDo.ViewModels
 {
@@ -40,6 +42,8 @@ namespace BajraToDo.ViewModels
 
         [ObservableProperty]
         private int _TaskCountForList;
+        public ICommand NavigateToCreateTaskPageCommand { get; }
+        public ICommand NavigateToCreateListPageCommand { get; }
 
         public HomePageViewModel(ITaskRepository taskRepository, IListRepository listRepository)
         {
@@ -54,6 +58,16 @@ namespace BajraToDo.ViewModels
 
             _PendingTasks = new ObservableCollection<TaskItem>();
             _AllLists = new ObservableCollection<ListItem>();
+
+            NavigateToCreateTaskPageCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync(nameof(CreateTaskPage));
+            });
+
+            NavigateToCreateListPageCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync(nameof(CreateListPage));
+            });
 
             InitializeAsync();
         }
