@@ -15,6 +15,9 @@
         <Tab Title="ListPage">
             <ShellContent ContentTemplate="{DataTemplate views:CreateListPage}" Route="CreateListPage" />
         </Tab>
+        <Tab Title="TaskPage">
+            <ShellContent ContentTemplate="{DataTemplate views:CreateTaskPage}" Route="CreateTaskPage" />
+        </Tab>
     </TabBar>
 
 </Shell>

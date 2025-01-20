@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <Style x:Key="buttonStyle" TargetType="Button">
@@ -20,6 +20,19 @@
         <Setter Property="HeightRequest" Value="15" />
         <Setter Property="HorizontalOptions" Value="Start" />
         <Setter Property="Margin" Value="35, 20, 0, 0" />
+    </Style>
+
+    <Style x:Key="verticalStackLayoutStyle" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="20" />
+    </Style>
+
+    <Style x:Key="pickerStyle" TargetType="Picker">
+        <Setter Property="WidthRequest" Value="343" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+    <Style x:Key="dateTimePickerStyle" TargetType="DatePicker">
+        <Setter Property="WidthRequest" Value="343" />
+        <Setter Property="HeightRequest" Value="48" />
     </Style>
 
     <Style x:Key="verticalStackLayoutStyle" TargetType="VerticalStackLayout">

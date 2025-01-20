@@ -43,8 +43,8 @@
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
-
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#be263b" BaseSize="128,128" />
+		
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
@@ -57,41 +57,35 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <AndroidJavaSource Remove="Controls\**" />
-	  <AndroidJavaSource Remove="ViewModels\**" />
-	  <AndroidJavaSource Remove="Views\**" />
-	  <AndroidLibrary Remove="Controls\**" />
-	  <AndroidLibrary Remove="ViewModels\**" />
-	  <AndroidLibrary Remove="Views\**" />
-	  <AndroidNativeLibrary Remove="Controls\**" />
-	  <AndroidNativeLibrary Remove="ViewModels\**" />
-	  <AndroidNativeLibrary Remove="Views\**" />
-	  <Compile Remove="Controls\**" />
-	  <Compile Remove="ViewModels\**" />
-	  <Compile Remove="Views\**" />
-	  <EmbeddedResource Remove="Controls\**" />
-	  <EmbeddedResource Remove="ViewModels\**" />
-	  <EmbeddedResource Remove="Views\**" />
-	  <JavaSourceJar Remove="Controls\**" />
-	  <JavaSourceJar Remove="ViewModels\**" />
-	  <JavaSourceJar Remove="Views\**" />
-	  <None Remove="Controls\**" />
-	  <None Remove="ViewModels\**" />
-	  <None Remove="Views\**" />
-	  <ProguardConfiguration Remove="Controls\**" />
-	  <ProguardConfiguration Remove="ViewModels\**" />
-	  <ProguardConfiguration Remove="Views\**" />
-	  <TransformFile Remove="Controls\**" />
-	  <TransformFile Remove="ViewModels\**" />
-	  <TransformFile Remove="Views\**" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
 		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.10" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Controls\" />
+	  <Folder Include="ViewModels\" />
+	  <Folder Include="Views\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Models\" />
+	  <Folder Include="Repository\" />
+	  <Folder Include="ViewModels\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Resources\Styles\GlobalTodoStyles.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\CreateListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\HomePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	</ItemGroup>
 
 </Project>

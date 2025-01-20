@@ -4,10 +4,10 @@ namespace BajraToDo.Views;
 
 public partial class CreateListPage : ContentPage
 {
-	public CreateListPage(ListPageViewModel listPageViewModel)
+	public CreateListPage(CreateListViewModel createlistViewModel)
 	{
 		InitializeComponent();
 
-		BindingContext = listPageViewModel; 
+		BindingContext = createlistViewModel; 
 	}
 }

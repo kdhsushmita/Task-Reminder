@@ -7,7 +7,6 @@ namespace BajraToDo
         public AppShell()
         {
             InitializeComponent();
-            Routing.RegisterRoute(nameof(ListPage), typeof(ListPage));
         }
     }
 }
